@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Estadísticas de Servicios {% endblock %}
+{% block content %}
+<main id="main" class="d-flex justify-content-center align-items-start vh-100">
+    <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+        <ol class="breadcrumb breadcrumb-blanco">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item">Estadísticas de Servicios</li>
+        </ol>
+    </nav>
+    <div class="container-fluid mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8">
+
+                {% if messages %}
+                    {% for message in messages %}
+                        {% if message.tags == 'success' %}
+                            <div class="alert alert-success">{{ message }}</div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+
+                <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Estadísticas de Servicios</h2>
+
+                <div class="card">
+                    <div class="card-body">
+                        <form method="GET" class="mb-4">
+                            <div class="input-group mb-2">
+                                <select name="month" class="form-control">
+                                    <option value="">Selecciona un mes</option>
+                                    {% for month in months %}
+                                        <option value="{{ month.number }}" {% if month.number|stringformat:"d" == request.GET.month %}selected{% endif %}>
+                                            {{ month.name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="input-group mb-4">
+                                <select name="year" class="form-control">
+                                    <option value="">Selecciona un año</option>
+                                    {% for year in years %}
+                                        <option value="{{ year }}" {% if year|stringformat:"d" == request.GET.year %}selected{% endif %}>
+                                            {{ year }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="input-group-append d-flex justify-content-center flex-grow-1">
+                                <button class="btn btn-primary" type="submit">Filtrar</button>
+                            </div>
+
+                            <div class="input-group-append d-flex justify-content-center flex-grow-1 mt-3">
+                                <button id="btn-generar-pdf" class="btn btn-danger" type="button">Generar PDF</button>
+                            </div>
+                        </form>
+
+                        <h3 class="text-center mt-5">Gráfico de Servicios Solicitados en Turnos Completados</h3>
+                        {% if not servicios %}
+                            <div class="alert alert-info">No hay servicios solicitados para el mes y año seleccionados.</div>
+                        {% else %}
+                            <canvas id="serviciosBarChart" 
+                                data-labels="{% for servicio in servicios %}{{ servicio.nombre_servicio }}{% if not forloop.last %}, {% endif %}{% endfor %}" 
+                                data-data="{% for servicio in servicios %}{{ servicio.cantidad_solicitudes }}{% if not forloop.last %}, {% endif %}{% endfor %}"
+                                data-generado-por="{{ generado_por }}">
+                            </canvas>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,115 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Contacto {% endblock %}
+{% block content %}
+    <main id="main" class="d-flex justify-content-center align-items-start vh-100">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item">Contacto</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+
+                    <!-- Display success message -->
+                    {% if messages %}
+                        {% for message in messages %}
+                            {% if message.tags == 'success' %}
+                                <div class="alert alert-success">
+                                    {{ message }}
+                                </div>
+                            {% endif %}
+                        {% endfor %}
+                    {% endif %}
+                    
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Contacto</h2>
+
+                    <div class="card mt-5">
+                        <div class="card-body">
+                            <h5 class="card-title text-center mb-4">Envía tus dudas o sugerencias</h5>
+
+                            <form method="POST" action="" novalidate>
+                                {% csrf_token %}
+
+                                <!-- Nombre -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_nombre" class="form-label">Nombre*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.nombre.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.nombre }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.nombre.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Apellido -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_apellido" class="form-label">Apellido*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.apellido.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.apellido }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.apellido.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Correo Electrónico -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_email" class="form-label">Correo Electrónico*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.email.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.email }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.email.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Asunto -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_asunto" class="form-label">Asunto*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.asunto.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.asunto }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.asunto.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Campo Captcha -->
+                                <div class="col-12 mt-3">
+                                    {{ form.captcha }}
+                                    {% if form.captcha.errors %}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.captcha.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 mt-3" type="submit">Enviar Mensaje</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

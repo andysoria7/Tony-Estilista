@@ -1,0 +1,47 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Sobre Nosotros {% endblock %}
+{% block content %}
+    <main id="main" class="main">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item">Sobre Nosotros</li>
+            </ol>
+        </nav>
+        <section class="d-flex flex-column justify-content-center align-items-center text-center py-4">
+            <div class="container">
+                <h2 class="display-3 mb-5 titulo-o-parrafo-blanco">Sobre Nosotros</h2>
+                
+                <div class="row justify-content-center mb-4">
+                    <div class="col-lg-8 col-md-10 col-12">
+                        <p class="lead titulo-o-parrafo-blanco" style="font-weight: bold;">
+                            Nuestra amplia experiencia en el ámbito de Peluquerías - Estilistas - Coiffeur nos ha dotado de un conocimiento profundo, el cual ponemos en práctica para afrontar y superar cada nuevo reto.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Reemplazar la imagen por un video -->
+                <div class="mb-4">
+                    <div class="col-12 mt-3">
+                        <div id="video" class="w-100">
+                            <video class="d-block w-30 mx-auto" controls style="max-height: 500px;">
+                                <source src="{% static 'assets/video/video2.mp4' %}" type="video/mp4">
+                                Tu navegador no soporta el formato de video.
+                            </video>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nuevo título -->
+                <h3 class="mb-4 titulo-o-parrafo-blanco">Ubicación</h3>
+
+                <!-- Mapa de Google -->
+                <div class="mb-4">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3507.358418672371!2d-65.78387522358996!3d-28.468750760011535!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x942428bf7dde4c4b%3A0xaa1c35fafe23f858!2sTony%20Estilista%20Internacional%20-%20Salon%20de%20Belleza%20Unisex!5e0!3m2!1ses-419!2sar!4v1725144366145!5m2!1ses-419!2sar" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </section>
+    </main><!-- End #main -->
+{% endblock %}

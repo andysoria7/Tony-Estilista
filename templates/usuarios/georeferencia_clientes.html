@@ -1,0 +1,67 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Georeferencia de Clientes{% endblock %}
+
+{% block content %}
+<main id="main" class="d-flex justify-content-center align-items-start vh-100">
+    <!-- Breadcrumb con posición absoluta -->
+    <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+        <ol class="breadcrumb breadcrumb-blanco">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item">Georeferencia de Clientes</li>
+        </ol>
+    </nav>
+    
+    <div class="container mt-5">
+        <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Georeferencia de Clientes</h2>
+        
+        <!-- Formulario de filtro por estado y género centrado -->
+        <div class="d-flex justify-content-center">
+            <form method="get" class="mb-4 d-flex align-items-center">
+                <div class="me-2">
+                    <select name="estado" class="form-select">
+                        <option value="">-- Seleccionar Estado de Turno --</option>
+                        <option value="pendiente" {% if request.GET.estado == "pendiente" %}selected{% endif %}>Pendiente</option>
+                        <option value="aprobado" {% if request.GET.estado == "aprobado" %}selected{% endif %}>Aprobado</option>
+                        <option value="completado" {% if request.GET.estado == "completado" %}selected{% endif %}>Completado</option>
+                        <option value="cancelado" {% if request.GET.estado == "cancelado" %}selected{% endif %}>Cancelado</option>
+                    </select>
+                </div>
+
+                <div class="me-2">
+                    <select name="genero" class="form-select">
+                        <option value="">-- Seleccionar Género --</option>
+                        <option value="Masculino" {% if request.GET.genero == "Masculino" %}selected{% endif %}>Masculino</option>
+                        <option value="Femenino" {% if request.GET.genero == "Femenino" %}selected{% endif %}>Femenino</option>
+                    </select>
+                </div>
+
+                <div class="me-2">
+                    <select name="servicio" class="form-select">
+                        <option value="">-- Seleccionar Servicio --</option>
+                        {% for servicio in servicios %}
+                            <option value="{{ servicio.id }}" {% if request.GET.servicio == servicio.id|stringformat:"d" %}selected{% endif %}>
+                                {{ servicio.nombre_servicio }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <button type="submit" class="btn btn-primary">Filtrar</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="col-12 mt-3">
+            <div id="map" style="height: 650px;"></div>
+        </div>
+    </div>
+</main>
+
+<script src="{% static 'assets/js/georeferencia.js' %}"></script>
+
+<!-- Aquí se incluye el JSON de ubicaciones -->
+{{ ubicaciones|json_script:"ubicaciones-json" }}
+{% endblock %}

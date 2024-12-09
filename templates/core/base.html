@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <!-- Usar solo Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.10.0/font/bootstrap-icons.min.css">
+
+    <!-- Favicon -->
+    {% load static %}
+    <link href="{% static 'assets/img/salon.png' %}" rel="icon">
+
+    <!-- CSS personalizado -->
+    <link rel="stylesheet" href="{% static 'assets/css/estilos.css' %}">
+
+    <!-- Incluir Leaflet -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <!-- Leaflet Control Geocoder -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+
+    <!-- Leaflet markers -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.awesome-markers/dist/leaflet.awesome-markers.css">
+    <script src="https://unpkg.com/leaflet.awesome-markers/dist/leaflet.awesome-markers.js"></script>
+
+    <!-- Generar PDF con JSPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <!-- CSS de Select2 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    
+    <!-- JavaScript de Select2 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <!-- Incluir flatpick-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+</head>
+<body class="bg-hueso">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <!-- Logo a la izquierda -->
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="{% static 'assets/img/peluqueria.png' %}" alt="logo" class="logo ml-2">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNavDropdown">
+                <ul class="navbar-nav">
+                    <!-- Links de navegación centrados -->
+                    <li class="nav-item mx-5">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item mx-5">
+                        <a class="nav-link" href="{% url 'sobre-nosotros' %}">Sobre Nosotros</a>
+                    </li>
+                    <li class="nav-item mx-5">
+                        <a class="nav-link" href="{% url 'nuestros-servicios' %}">Nuestros Servicios</a>
+                    </li>
+                    <li class="nav-item mx-5">
+                        <a class="nav-link" href="{% url 'preguntas-frecuentes' %}">Preguntas Frecuentes</a>
+                    </li>
+                    <li class="nav-item mx-5">
+                        <a class="nav-link" href="{% url 'contacto' %}">Contacto</a>
+                    </li>
+                    <!-- Dropdown de usuario logueado -->
+                    {% if request.session.usuario_id %}
+                    <li class="nav-item dropdown mx-5">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            {{ request.session.nombre_usuario }} ({{ request.session.rol }})
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
+                            {% if request.session.rol == 'Administrador' %}
+                                <li><a class="dropdown-item" href="{% url 'mis-datos'%}"><i class="bi bi-person-lines-fill mx-1"></i>Mis Datos</a></li>
+                                <li><a class="dropdown-item" href="{% url 'cambiar-contrasenia' %}"><i class="bi bi-key mx-1"></i>Cambiar Contraseña</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-usuarios' %}"><i class="bi bi-people-fill mx-1"></i>Ver Usuarios</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-ganancias-turnos' %}"><i class="bi bi-currency-dollar mx-1"></i>Estadísticas de Ganancias</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-clientes-mas-turnos' %}"><i class="bi bi-people mx-1"></i>Estadísticas de Clientes</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-peluqueros-mas-turnos' %}"><i class="bi bi-scissors mx-1"></i>Estadísticas de Peluqueros</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-servicios-mas-turnos' %}"><i class="bi-gear mx-1"></i>Estadísticas de Servicios</a></li>
+                                <li><a class="dropdown-item" href="{% url 'georeferencia-clientes' %}"><i class="bi bi-geo mx-1"></i>Georeferencia de Clientes</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-categorias' %}"><i class="bi bi-tags mx-1"></i>Ver Categorías</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-servicios' %}"><i class="bi bi-tools mx-1"></i>Ver Servicios</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-turnos' %}"><i class="bi bi-calendar-check mx-1"></i>Ver Turnos</a></li>
+                                <hr class="dropdown-divider">
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post">
+                                        {% csrf_token %}
+                                        <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right mx-1"></i>Cerrar Sesión</button>
+                                    </form>
+                                </li>
+                            {% elif request.session.rol == 'Peluquero' %}
+                                <li><a class="dropdown-item" href="{% url 'mis-datos'%}"><i class="bi bi-person-lines-fill mx-1"></i>Mis Datos</a></li>
+                                <li><a class="dropdown-item" href="{% url 'cambiar-contrasenia' %}"><i class="bi bi-key mx-1"></i>Cambiar Contraseña</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-usuarios' %}"><i class="bi bi-people-fill mx-1"></i>Ver Usuarios</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-ganancias-turnos' %}"><i class="bi bi-currency-dollar mx-1"></i>Estadísticas de Ganancias</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-clientes-mas-turnos' %}"><i class="bi bi-people mx-1"></i>Estadísticas de Clientes</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-peluqueros-mas-turnos' %}"><i class="bi bi-scissors mx-1"></i>Estadísticas de Peluqueros</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-servicios-mas-turnos' %}"><i class="bi-gear mx-1"></i>Estadísticas de Servicios</a></li>
+                                <li><a class="dropdown-item" href="{% url 'georeferencia-clientes' %}"><i class="bi bi-geo mx-1"></i>Georeferencia de Clientes</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-categorias' %}"><i class="bi bi-tags mx-1"></i>Ver Categorías</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-servicios' %}"><i class="bi bi-tools mx-1"></i>Ver Servicios</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-turnos' %}"><i class="bi bi-calendar-check mx-1"></i>Ver Turnos</a></li>
+                                <hr class="dropdown-divider">
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post">
+                                        {% csrf_token %}
+                                        <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right mx-1"></i>Cerrar Sesión</button>
+                                    </form>
+                                </li>
+                            {% elif request.session.rol == 'Cliente' %}
+                                <li><a class="dropdown-item" href="{% url 'mis-datos-personales'%}"><i class="bi bi-person-lines-fill mx-1"></i>Mis Datos Personales</a></li>
+                                <li><a class="dropdown-item" href="{% url 'cambiar-contrasenia' %}"><i class="bi bi-key mx-1"></i>Cambiar Contraseña</a></li>
+                                <li><a class="dropdown-item" href="{% url 'ver-mis-turnos' %}"><i class="bi bi-calendar-check mx-1"></i>Mis Turnos</a></li>
+                                <hr class="dropdown-divider">
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post">
+                                        {% csrf_token %}
+                                        <button class="dropdown-item" type="submit"><i class="bi bi-box-arrow-right mx-1"></i>Cerrar Sesión</button>
+                                    </form>
+                                </li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                    {% else %}
+                    <div class="navbar-nav">
+                        <li class="nav-item mx-5">
+                            <a class="nav-link" href="{% url 'login' %}">Iniciar Sesión</a>
+                        </li>
+                        <li class="nav-item mx-5">
+                            <a class="nav-link" href="{% url 'registro' %}">Registrarse</a>
+                        </li>
+                    </div>
+                    {% endif %}
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    {% block content %}{% endblock %}
+
+    <!-- Footer -->
+    <footer id="footer" class="footer bg-light text-center py-3">
+        <div class="copyright">
+            &copy; Copyright <strong><span>Tony Estilista</span></strong>. Todos los derechos reservados
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{% static 'assets/js/main.js' %}"></script>
+    <script src="{% static 'assets/js/eliminacion-masiva.js' %}"></script>
+    <script src="{% static 'assets/js/generar_pdf.js' %}"></script>
+    <script src="{% static 'assets/js/eventos.js' %}"></script>
+    <script src="{% static 'assets/js/buscar_cliente.js' %}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- JavaScript de Select2 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+    <!-- JSPDF de autotable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</body>
+</html>

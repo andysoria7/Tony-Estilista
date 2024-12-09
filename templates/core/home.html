@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Home {% endblock %}
+{% block content %}
+    <main id="main" class="d-flex justify-content-center align-items-start vh-100">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item">Home</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-10">
+
+                     <!-- Display success message -->
+                     {% if messages %}
+                     {% for message in messages %}
+                         {% if message.tags == 'success' %}
+                             <div class="alert alert-success">
+                                 {{ message }}
+                             </div>
+                         {% endif %}
+                     {% endfor %}
+                     {% endif %}
+                     
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Tony Estilista</h2>
+                    
+                    <div class="mt-4">
+                        <div class="text-center">
+                            <h4 class="title mb-4 titulo-o-parrafo-blanco">Bienvenido/a a nuestro sitio web oficial.</h4>
+                            <p class="lead titulo-o-parrafo-blanco" style="font-weight: bold;">
+                                Con nuestra innovadora plataforma en línea, usted dispone de un control total para gestionar sus citas de manera eficiente y sin complicaciones.
+                            </p>
+
+                            <!-- Imagen estática -->
+                            <div class="mb-4">
+                                <img src="{% static 'assets/img/peluqueria.png' %}" class="d-block w-50 img-fluid mx-auto" alt="Imagen de la peluquería">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Estadísticas de Ganancias {% endblock %}
+{% block content %}
+<main id="main" class="d-flex justify-content-center align-items-start vh-100">
+    <!-- Breadcrumb con posición absoluta -->
+    <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+        <ol class="breadcrumb breadcrumb-blanco">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item">Estadísticas de Ganancias</li>
+        </ol>
+    </nav>
+    <div class="container-fluid mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-8">
+
+                <!-- Mostrar mensaje de éxito si existe -->
+                {% if messages %}
+                    {% for message in messages %}
+                        {% if message.tags == 'success' %}
+                            <div class="alert alert-success">
+                                {{ message }}
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+
+                <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Estadísticas de Ganancias</h2>
+
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Formulario de selección de mes y año -->
+                        <form method="GET" class="mb-4">
+                            <div class="input-group mb-2">
+                                <select name="month" class="form-control">
+                                    <option value="">Selecciona un mes</option>
+                                    {% for month in months %}
+                                        <option value="{{ month.number }}" {% if month.number|stringformat:"d" == request.GET.month %}selected{% endif %}>
+                                            {{ month.name }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="input-group mb-4">
+                                <select name="year" class="form-control">
+                                    <option value="">Selecciona un año</option>
+                                    {% for year in years %}
+                                        <option value="{{ year }}" {% if year|stringformat:"d" == request.GET.year %}selected{% endif %}>
+                                            {{ year }}
+                                        </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="input-group-append d-flex justify-content-center flex-grow-1">
+                                <button class="btn btn-primary" type="submit">Filtrar</button>
+                            </div>
+                            <div class="input-group-append d-flex justify-content-center flex-grow-1 mt-3">
+                                <button id="btn-generar-pdf" class="btn btn-danger" type="button">Generar PDF</button>
+                            </div>
+                        </form>
+
+                        <!-- Mostrar total de ganancias -->
+                        <h3 class="text-center mt-5">Gráfico de Ganancias Totales</h3>
+                        <h5 id="total_ganancias" class="text-center">Total de Ganancias: ${{ total_ganancias }}</h5>
+
+                        <!-- Mensaje si no hay ganancias -->
+                        {% if total_ganancias == 0 %}
+                            <div class="alert alert-info">No hay ganancias registradas para el mes y año seleccionados.</div>
+                        {% else %}
+                            <!-- Gráfico de Ganancias Totales -->
+                            <canvas id="gananciasBarChart"
+                                data-labels="{{ selected_month }},{{ selected_year }}" 
+                                data-data="{{ total_ganancias }}"
+                                data-generado-por="{{ generado_por }}"
+                                data-turnos-labels="{{ turnos_detalles_labels }}"
+                                data-turnos-data="{{ turnos_detalles_data }}"
+                                data-turnos-fechas="{{ turnos_detalles_fechas }}"
+                                data-turnos-servicios="{{ turnos_detalles_servicios }}">
+                            </canvas>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

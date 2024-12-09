@@ -1,0 +1,141 @@
+/* assets/css/style.css */
+.bg-hueso {
+    background-color: #f1f1ec; /* Color hueso */
+}
+
+html, body {
+    height: 100%; /* Asegura que el body ocupe toda la altura de la ventana */
+    display: flex; /* Usar flexbox */
+    flex-direction: column; /* Organiza el contenido en una columna */
+    margin: 0; /* Asegúrate de que no haya margen por defecto */
+}
+
+body {
+    background-image: url("../img/barberia-wooden.jpg");
+    background-size: cover; /* Asegura que la imagen cubra toda el área visible */
+    background-repeat: no-repeat; /* Evita la repetición de la imagen */
+    background-position: center; /* Centra la imagen en la pantalla */
+    background-attachment: fixed; /* Mantiene la imagen fija cuando se desplaza el contenido */
+    color: #333; /* Color de texto predeterminado para una buena legibilidad */
+    overflow-x: hidden; /* Evita desplazamiento horizontal */
+}
+
+main {
+    flex: 1; /* Permite que el main ocupe el espacio restante */
+    padding: 20px; /* Ajustar el padding */
+    overflow-y: auto; /* Permite desplazamiento vertical */
+    padding-bottom: 60px; /* Ajusta este valor según la altura del footer (NUEVO CAMBIO) */
+}
+
+.card-body {
+    max-height: 80vh; /* Limita la altura máxima del formulario */
+    overflow-y: auto; /* Añade un scrollbar si el contenido excede el tamaño del contenedor */
+    padding: 20px; /* Agrega un poco de padding para mejor apariencia */
+    box-sizing: border-box; /* Incluye el padding en el cálculo del tamaño */
+}
+
+/* Desactivar el scroll y el max-height solo para la clase no-scroll */
+.no-scroll {
+    max-height: none; /* Sin límite de altura */
+    overflow-y: visible; /* Asegura que no haya scroll */
+}
+
+.logo {
+    max-width: 70px; /* Ajusta el tamaño máximo según lo que desees */
+    height: auto; /* Mantiene la relación de aspecto */
+}
+
+/* Agrega reglas para asegurar que la imagen sea responsiva en dispositivos móviles */
+@media (max-width: 768px) {
+    .logo {
+        max-width: 80px; /* Tamaño máximo en dispositivos más pequeños */
+    }
+}
+
+@media (max-width: 576px) {
+    .logo {
+        max-width: 60px; /* Tamaño máximo en dispositivos aún más pequeños */
+    }
+}
+
+.table-responsive {
+    overflow-x: auto; /* Permite desplazamiento horizontal */
+}
+
+.table th, .table td {
+    white-space: nowrap; /* Evita que el texto se ajuste en una nueva línea */
+}
+
+.table {
+    width: 100%; /* Asegura que la tabla ocupe el 100% del contenedor */
+}
+
+.titulo-o-parrafo-blanco {
+    color: white;
+}
+
+/* Reglas generales para imágenes */
+img {
+    max-width: 100%; /* Asegura que las imágenes no excedan su contenedor */
+    height: auto; /* Mantiene la proporción de la imagen */
+}
+
+/* Estilo para los elementos de navegación */
+.nav-item {
+    margin: 0 15px; /* Ajusta márgenes */
+}
+
+.navbar-nav {
+    flex-wrap: wrap; /* Permite que los elementos de navegación se ajusten */
+}
+
+/* Estilo para footer nuevo cambio */
+#footer {
+    position: fixed; /* Fija el footer en la parte inferior */
+    bottom: 0; /* Asegura que esté en la parte inferior */
+    left: 0;
+    width: 100%; /* Asegura que el footer ocupe todo el ancho */
+    background-color: #f1f1f1; /* Color de fondo del footer */
+    padding: 10px;
+    text-align: center;
+    z-index: 1000; /* Asegura que el footer esté por encima de otros elementos */
+}
+
+.breadcrumb-blanco {
+    color: white; /* Color del texto del breadcrumb */
+}
+
+.breadcrumb-blanco a {
+    color: white; /* Color de los enlaces dentro del breadcrumb */
+    text-decoration: none; /* Eliminar subrayado si es necesario */
+}
+
+.breadcrumb-blanco a:hover {
+    text-decoration: underline; /* Añadir subrayado al pasar el mouse */
+}
+
+/* Estilo para el separador */
+.breadcrumb-item + .breadcrumb-item::before {
+    color: white; /* Cambia el color del separador a blanco */
+    content: '/'; /* Asegúrate de que el separador sea visible */
+}
+
+.neon {
+    text-shadow:
+    0 0 20px #ff9000,
+    0 0 30px #ff6600,
+    0 0 40px #ff3300,
+    0 0 59px #ff0000;
+}
+
+/* Forzar que el contenedor de Select2 tenga la misma altura y estilo que form-control */
+.select2-selection {
+    height: calc(2.25rem + 2px) !important;  /* Ajusta la altura para que sea igual */
+    border-radius: .25rem !important;       /* Redondear bordes */
+    border: 1px solid #ced4da !important;   /* Borde gris para igualar a form-control */
+}
+
+/* Ajustar el input interno de Select2 para que tenga el mismo tamaño */
+.select2-selection__rendered {
+    line-height: calc(2.25rem + 2px) !important;
+}

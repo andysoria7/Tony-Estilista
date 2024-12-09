@@ -1,0 +1,109 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Manual de Usuario Para Turnos{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column vh-100">
+    <main id="main" class="main flex-grow-1 d-flex justify-content-center align-items-start">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'ver-mis-turnos' %}">Mis Turnos</a></li>
+                <li class="breadcrumb-item">Manual de Usuario Para Turnos</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-10">
+
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco neon">Manual de Usuario Para Turnos</h2>
+
+                    <div class="accordion accordion-flush" id="accordionFlushExample">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    ¿Que debo hacer al tener aprobado mi turno? 😵
+                                </button>
+                            </h2>
+                            <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    Al tener aprobado el turno debe asistir a la peluqueria 15 minutos antes del horario establecido, se debe respetar el horario, tiempos y no comprometer al staff.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                                    ¿Como me comunico si tengo el turno aprobado y no puedo asistir? 📞
+                                </button>
+                            </h2>
+                            <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    En el caso que tenga el turno aprobado y no pueda asistir al mismo, se debe realizar la cancelacion del turno con 8hs de anticipacion, comunicandose con el peluquero a traves del formulario "Contacto".
+                                    Tambien se puede comunicar via telefono al numero (3834-333300) o al fijo (4426626), se debe respetar esta pauta y no comprometer al staff.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                                    ¿Que pasa cuando doy de alta un turno? ✅
+                                </button>
+                            </h2>
+                            <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    Cuando da de alta un turno, el turno pasa a estado "Pendiente", a la espera de que sea aprobado por el staff.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+                                    ¿Como puedo editar mi turno? ✍
+                                </button>
+                            </h2>
+                            <div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    El turno puede editarse haciendo click en el icono de "Papel y lapiz" 📝, de la columna "Acciones", el cual podra editarlo mientras este en estado "Pendiente".
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+                                    ¿Como cancelo mi turno si aun no fue aprobado? ❌
+                                </button>
+                            </h2>
+                            <div id="flush-collapseFive" class="accordion-collapse collapse" aria-labelledby="flush-headingFive" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    Para cancelar el turno si aun no fue aprobado, puede hacer click en el icono de "Tacho de Basura" 🚮, de la columna acciones, el cual le permitira cancelar el turno si esta en estado "Pendiente".
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingSeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
+                                    ¿Que pasa si el peluquero no puede asistir al turno el cual fue aprobado? 💈
+                                </button>
+                            </h2>
+                            <div id="flush-collapseSeven" class="accordion-collapse collapse" aria-labelledby="flush-headingSeven" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    En el caso que eso suceda, se comunicaran contigo via telefono o email, consultandote si quieres asistir al turno con otro peluquero del staff o proceder a la cancelacion del mismo.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

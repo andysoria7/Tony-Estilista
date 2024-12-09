@@ -1,0 +1,88 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Cambiar Contraseña {% endblock %}
+{% block content %}
+    <main id="main" class="d-flex justify-content-center align-items-start vh-100">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item">Cambiar Contraseña</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Cambiar Contraseña</h2>
+
+                    <div class="card mt-5">
+                        <div class="card-body">
+                            <h5 class="card-title text-center mb-4">Cambia tu Contraseña</h5>
+
+                            <!-- Display non-field errors -->
+                            {% if form.non_field_errors %}
+                                <div class="alert alert-danger">
+                                    {% for error in form.non_field_errors %}
+                                        <div>{{ error }}</div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            <form method="POST" action="" novalidate>
+                                {% csrf_token %}
+
+                                <!-- Contraseña Actual -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_contrasenia_actual" class="form-label">Contraseña Actual*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.contrasenia_actual.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.contrasenia_actual }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.contrasenia_actual.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Nueva Contraseña -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_nueva_contrasenia" class="form-label">Nueva Contraseña*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.nueva_contrasenia.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.nueva_contrasenia }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.nueva_contrasenia.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Confirmar Nueva Contraseña -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_confirmar_nueva_contrasenia" class="form-label">Confirmar Nueva Contraseña*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.confirmar_nueva_contrasenia.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.confirmar_nueva_contrasenia }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.confirmar_nueva_contrasenia.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mt-3">
+                                    <button class="btn btn-primary w-100" type="submit">Cambiar Contraseña</button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

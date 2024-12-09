@@ -1,0 +1,129 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Alta de Turno {% endblock %}
+{% block content %}
+    <main id="main" class="d-flex justify-content-center align-items-start vh-100">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'ver-turnos' %}">Lista de Turnos</a></li>
+                <li class="breadcrumb-item">Alta de Turno</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Alta de Turno</h2>
+
+                    <div class="card mt-5">
+                        <div class="card-body">
+                            <h5 class="card-title text-center mb-4">Completa los datos del Turno</h5>
+
+                            <form method="POST" action="" novalidate>
+                                {% csrf_token %}
+
+                                <!-- Selección de Usuario -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_usuario" class="form-label">Clientes*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.usuario.errors %}is-invalid{% endif %}"></div>
+                                            {{ form.usuario }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.usuario.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Selección de Servicios -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_servicios" class="form-label">Servicios*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.servicios.errors %}is-invalid{% endif %}">
+                                            {{ form.servicios }}
+                                        </div>
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.servicios.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Fecha del Turno -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_fecha_turno" class="form-label">Fecha del Turno*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.fecha_turno.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.fecha_turno }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.fecha_turno.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Hora del Turno -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_hora_turno" class="form-label">Hora del Turno (HH:MM)*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.hora_turno.errors %}is-invalid{% endif %}"></div>
+                                            {{ form.hora_turno }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.hora_turno.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Estado del Turno -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_estado_turno" class="form-label">Estado*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.estado_turno.errors %}is-invalid{% endif %}"></div>
+                                            {{ form.estado_turno }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.estado_turno.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Selección de peluquero -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_peluquero" class="form-label">Peluqueros*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.peluquero.errors %}is-invalid{% endif %}"></div>
+                                            {{ form.peluquero }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.peluquero.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Campo para mostrar el total de los precios -->
+                                <div class="col-12 mt-3 text-center">
+                                    <label class="form-label">Total:</label>
+                                    <strong id="total-precio">$0</strong>
+                                </div>
+
+                                <!-- Botón de Enviar -->
+                                <div class="col-12 mt-4">
+                                    <button class="btn btn-primary w-100" type="submit">Crear Turno</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+{% endblock %}

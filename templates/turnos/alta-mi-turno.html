@@ -1,0 +1,114 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %} Alta Mi Turno {% endblock %}
+
+{% block content %}
+<main id="main" class="d-flex justify-content-center align-items-start vh-100">
+    <!-- Breadcrumb con posición absoluta -->
+    <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+        <ol class="breadcrumb breadcrumb-blanco">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'ver-mis-turnos' %}">Mis Turnos</a></li>
+            <li class="breadcrumb-item">Alta Mi Turno</li>
+        </ol>
+    </nav>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco neon">Alta Mi Turno</h2>
+
+                <div class="card mt-5 bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title text-center mb-4">Completa los datos de tu turno</h5>
+
+                        <form method="POST" action="" novalidate>
+                            {% csrf_token %}
+
+                            <!-- Selección de Servicios -->
+                            <div class="col-12 mt-3">
+                                <label for="id_servicios" class="form-label">Servicios* ✂️</label>
+                                <div class="input-group has-validation">
+                                    <div class="{% if form.servicios.errors %}is-invalid{% endif %}">
+                                        {{ form.servicios }}
+                                    </div>
+                                    <div class="invalid-feedback" style="font-weight: bold;">
+                                        {% for error in form.servicios.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fecha del Turno -->
+                            <div class="col-12 mt-3">
+                                <label for="id_fecha_turno" class="form-label">Fecha del Turno* 📅</label>
+                                <div class="input-group has-validation">
+                                    <div class="{% if form.fecha_turno.errors %}is-invalid{% endif %}"></div>
+                                    {{ form.fecha_turno }}
+                                    <div class="invalid-feedback" style="font-weight: bold;">
+                                        {% for error in form.fecha_turno.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Hora del Turno -->
+                            <div class="col-12 mt-3">
+                                <label for="id_hora_turno" class="form-label">Hora del Turno* 🕛</label>
+                                <div class="input-group has-validation">
+                                    <div class="{% if form.hora_turno.errors %}is-invalid{% endif %}"></div>
+                                    {{ form.hora_turno }}
+                                    <div class="invalid-feedback" style="font-weight: bold;">
+                                        {% for error in form.hora_turno.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Botón de Buscar Peluqueros -->
+                            <div class="col-12 mt-3">
+                                <button type="button" class="btn btn-secondary w-100" id="buscar-peluqueros">Buscar Peluqueros</button>
+                            </div>
+
+                            <!-- Selección de peluquero (inicialmente oculto) -->
+                            <div class="col-12 mt-3" id="peluquero-container" style="display: none;">
+                                <label for="id_peluquero" class="form-label">Peluqueros* 💈</label>
+                                <div class="input-group has-validation">
+                                    <div class="{% if form.peluquero.errors %}is-invalid{% endif %}"></div>
+                                    {{ form.peluquero }}
+                                    <div class="invalid-feedback" style="font-weight: bold;">
+                                        {% for error in form.peluquero.errors %}
+                                            <div>{{ error }}</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Campo para mostrar el total de los precios -->
+                            <div class="col-12 mt-3 text-center">
+                                <label class="form-label">Total:</label>
+                                <strong id="total-precio">$0</strong>
+                            </div>
+
+                            <!-- Botón de Crear Mi Turno (inicialmente oculto) -->
+                            <div class="col-12 mt-4" id="crear-turno-container" style="display: none;">
+                                <button class="btn btn-primary w-100" type="submit">Crear Mi Turno</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Lo que necesito para usar flatpick y filtrado de peluqueros y administradores -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>  <!-- Traducción en español -->
+<script src="{% static 'assets/js/fecha_alta_mi_turno.js' %}"></script>
+<script src="{% static 'assets/js/buscar_peluquero_alta.js' %}"></script>
+
+{% endblock %}

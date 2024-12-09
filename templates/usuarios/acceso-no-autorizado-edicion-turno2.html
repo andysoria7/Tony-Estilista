@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Acceso No Autorizado {% endblock %}
+{% block content %}
+    <main id="main" class="main">
+        <section class="d-flex flex-column justify-content-center align-items-center text-center py-4">
+            <div class="container">
+                <div class="row justify-content-center mb-4">
+                    <div class="col-lg-8 col-md-10 col-12">
+                        <h2 class="display-4 mb-4 titulo-o-parrafo-blanco">Ya no puedes editar este turno</h1>
+                        <p class="lead titulo-o-parrafo-blanco" style="font-weight: bold;">
+                            Lo sentimos, pero ya no puedes editar un turno que fue completado o cancelado.
+                        </p>
+                        <div class="text-center">
+                            <a href="{% url 'home' %}" class="btn btn-primary">Volver al Home</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mb-4">
+                    <img src="{% static 'assets/img/error3.png' %}" class="d-block w-60 img-fluid mx-auto" alt="Acceso Denegado">
+                </div>
+            </div>
+        </section>
+    </main><!-- End #main -->
+{% endblock %}

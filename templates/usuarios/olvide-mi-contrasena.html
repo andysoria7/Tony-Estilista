@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Olvide mi Contraseña {% endblock %}
+{% block content %}
+    <main id="main" class="d-flex justify-content-center align-items-start vh-100">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item">Olvide mi Contraseña</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+
+                     <!-- Display success message -->
+                     {% if messages %}
+                     {% for message in messages %}
+                         {% if message.tags == 'success' %}
+                             <div class="alert alert-success">
+                                 {{ message }}
+                             </div>
+                         {% endif %}
+                     {% endfor %}
+                 {% endif %}
+                 
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Olvide mi Contraseña</h2>
+                    
+                    <div class="card mt-5">
+                        <div class="card-body">
+                            <h5 class="card-title text-center mb-4">Ingresa tu correo electronico</h5>
+
+                            <form method="POST" action="" novalidate>
+                                {% csrf_token %}
+
+                                <!-- Nombre de Usuario -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_email" class="form-label">Correo Electronico*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.email.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.email }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.email.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button class="btn btn-primary w-100 mt-3" type="submit">Enviar</button>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

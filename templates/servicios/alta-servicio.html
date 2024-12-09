@@ -1,0 +1,109 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Alta de Servicio {% endblock %}
+{% block content %}
+    <main id="main" class="d-flex justify-content-center align-items-start vh-100">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item"><a href="{% url 'ver-servicios' %}">Lista de Servicios</a></li>
+                <li class="breadcrumb-item">Alta de Servicio</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Alta de Servicio</h2>
+
+                    <div class="card mt-5">
+                        <div class="card-body">
+                            <h5 class="card-title text-center mb-4">Completa los datos del Servicio</h5>
+
+                            <form method="POST" action="" novalidate>
+                                {% csrf_token %}
+
+                                <!-- Nombre de Servicio -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_nombre_servicio" class="form-label">Nombre del Servicio*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.nombre_servicio.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.nombre_servicio }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.nombre_servicio.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Precio del Servicio -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_precio_servicio" class="form-label">Precio del Servicio*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.categoria.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.precio_servicio }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.precio_servicio.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tiempo del Servicio -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_tiempo_servicio" class="form-label">Tiempo del Servicio (minutos)*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.tiempo_servicio.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.tiempo_servicio }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.tiempo_servicio.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Es Paralelo -->
+                                <div class="col-12">
+                                    <div class="form-check mt-3">
+                                        {{ form.es_paralelo }}
+                                        <label for="id_es_paralelo" class="form-check-label">Paralelo</label>
+                                    </div>
+                                </div>
+
+                                <!-- Categoría del Servicio -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_categoria" class="form-label">Categoria*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.categoria.errors %}is-invalid{% endif %}"></div>
+                                            {{ form.categoria }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.categoria.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Es Activo el servicio -->
+                                <div class="col-12">
+                                    <div class="form-check mt-3">
+                                        {{ form.activo_servicio }}
+                                        <label for="id_activo_servicio" class="form-check-label">Está Activo</label>
+                                    </div>
+                                </div>
+
+                                <!-- Botón de Enviar -->
+                                <div class="col-12 mt-3">
+                                    <button class="btn btn-primary w-100" type="submit">Crear Servicio</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

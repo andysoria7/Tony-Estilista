@@ -1,0 +1,119 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Nuestros Servicios {% endblock %}
+{% block content %}
+<div class="d-flex flex-column vh-100"> <!-- Estructura que ocupa toda la pantalla -->
+    <main id="main" class="main flex-grow-1 d-flex justify-content-center align-items-start"> <!-- flex-grow-1 permite que el main crezca -->
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item">Nuestros Servicios</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-10">
+
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Nuestros Servicios</h2>
+
+                    <div class="mt-4 text-center">
+                        <p class="lead font-weight-bold titulo-o-parrafo-blanco" style="font-weight: bold;">
+                            En nuestra peluquería, ofrecemos una amplia variedad de servicios de estilismo y cuidado capilar, cuidadosamente diseñados para realzar su estilo y brindarle una experiencia única y personalizada. 
+                            Nuestro equipo de profesionales se dedica a proporcionar resultados excepcionales, adaptados a sus necesidades individuales
+                        </p>
+
+                        <!-- Carousel de Servicios -->
+                        <div id="carouselExampleIndicators" class="carousel slide mt-5" data-bs-ride="carousel">
+                            <ol class="carousel-indicators">
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="3"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="4"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="5"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="6"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="7"></li>
+                                <li data-bs-target="#carouselExampleIndicators" data-bs-slide-to="8"></li>
+                            </ol>
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <img src="{% static 'assets/img/corte-caballeros.jpg' %}" class="d-block w-100 img-fluid" alt="Corte de Caballero">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Corte de Cabello Corto</h5>
+                                        <p class="font-weight-bold">Transforma tu look con un corte diseñado para resaltar tu estilo personal.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/corte-damas.jpg' %}" class="d-block w-100 img-fluid" alt="Corte de Dama">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Corte de Cabello Largo</h5>
+                                        <p class="font-weight-bold">Dale un toque especial a tu imagen con un corte adaptado a ti.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/brushing.jpg' %}" class="d-block w-100 img-fluid" alt="Brushing">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Brushing</h5>
+                                        <p class="font-weight-bold">Logra un peinado perfecto y manejable para cualquier ocasión.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/mechas-cabello.jpg' %}" class="d-block w-100 img-fluid" alt="Mechas">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Mechas</h5>
+                                        <p class="font-weight-bold">Ilumina tu cabello con mechas que aportan brillo y dimensión.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/balayage-cabello.jpg' %}" class="d-block w-100 img-fluid" alt="Mechas">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Balayage</h5>
+                                        <p class="font-weight-bold">Retoca tu estilo con un balayage impactante.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/alisado-cabello.jpg' %}" class="d-block w-100 img-fluid" alt="Mechas">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Alisado</h5>
+                                        <p class="font-weight-bold">Manten delicado tu cabello con un estilo mas fino con nuestro alisado.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/shock-keratina-cabello.jpeg' %}" class="d-block w-100 img-fluid" alt="Mechas">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Shock de Keratina</h5>
+                                        <p class="font-weight-bold">Ilumina y purifica tu estilo con nuestro shock de keratina.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/botox-capilar-cabello.jpg' %}" class="d-block w-100 img-fluid" alt="Mechas">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Botox Capilar</h5>
+                                        <p class="font-weight-bold">Aplica botox capilar para que tu cabello sea aun mas fuerte y resistente para afinar tu estilo.</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <img src="{% static 'assets/img/lavado-cabello.jpeg' %}" class="d-block w-100 img-fluid" alt="Mechas">
+                                    <div class="carousel-caption d-none d-md-block">
+                                        <h5>Lavado</h5>
+                                        <p class="font-weight-bold">Manten tu cabello limpio con nuestros mejores productos para el lavado.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Siguiente</span>
+                            </button>
+                        </div> <!-- Fin del Carousel -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

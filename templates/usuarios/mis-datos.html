@@ -1,0 +1,139 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %} Mis Datos {% endblock %}
+{% block content %}
+    <main id="main" class="d-flex justify-content-center align-items-start vh-100">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item">Mis Datos</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco neon">Mis Datos</h2>
+
+                    <div class="card mt-5">
+                        <div class="card-body">
+                            <h5 class="card-title text-center mb-4">Modifica tus datos</h5>
+
+                            <form method="POST" action="" novalidate>
+                                {% csrf_token %}
+
+                                <!-- Nombre -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_nombre" class="form-label">Nombre*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.nombre.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.nombre }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.nombre.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Apellido -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_apellido" class="form-label">Apellido*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.apellido.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.apellido }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.apellido.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Correo Electrónico -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_email" class="form-label">Correo Electrónico*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.email.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.email }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.email.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Teléfono -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_telefono" class="form-label">Teléfono*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.telefono.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.telefono }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.telefono.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Género -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_genero" class="form-label">Género*</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.genero.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.genero }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.genero.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Fecha en la cual no estare disponible -->
+                                <div class="col-12 mt-3">
+                                    <label for="id_fecha_disponible" class="form-label">Fecha en la que no estare disponible</label>
+                                    <div class="input-group has-validation">
+                                        <div class="{% if form.fecha_disponible.errors %}is-invalid{% endif %}"></div>
+                                        {{ form.fecha_disponible }}
+                                        <div class="invalid-feedback" style="font-weight: bold;">
+                                            {% for error in form.fecha_disponible.errors %}
+                                                <div>{{ error }}</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mt-3">
+                                    {{ form.latitud }}
+                                </div>
+
+                                <div class="col-12 mt-3">
+                                    {{ form.longitud }}
+                                </div>
+
+                                <div class="col-12 mt-3">
+                                    <label for="map" class="form-label">Ubicación</label>
+                                    <div id="map" style="height: 400px;"></div>
+                                </div>
+
+                                <!-- Botón de Enviar -->
+                                <div class="col-12 mt-3">
+                                    <button class="btn btn-primary w-100" type="submit">Actualizar Datos</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="{% static 'assets/js/georegistro.js' %}"></script>
+
+    <!-- Lo que necesito para usar flatpick -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js"></script>  <!-- Traducción en español -->
+    <script src="{% static 'assets/js/fecha_disponible.js' %}"></script>
+{% endblock %}

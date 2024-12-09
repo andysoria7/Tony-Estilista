@@ -1,0 +1,141 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Preguntas Frecuentes{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column vh-100">
+    <main id="main" class="main flex-grow-1 d-flex justify-content-center align-items-start">
+        <!-- Breadcrumb con posición absoluta -->
+        <nav aria-label="breadcrumb" class="position-absolute start-0 ms-4 mt-3">
+            <ol class="breadcrumb breadcrumb-blanco">
+                <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+                <li class="breadcrumb-item">Preguntas Frecuentes</li>
+            </ol>
+        </nav>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-10">
+
+                    <h2 class="text-center mb-5 display-3 titulo-o-parrafo-blanco">Preguntas Frecuentes</h2>
+
+                    <div class="accordion accordion-flush" id="accordionFlushExample">
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingOne">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                                    ¿Que es el alisado?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    El alisado es un tratamiento que se utiliza para suavizar el cabello, reducir el frizz y hacer que sea más manejable, puede hacerse de forma temporal o permanentemente.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingTwo">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                                    ¿Cuanto tiempo dura un alisado temporal?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingTwo" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    El alisado temporal dura de 3 a 6 meses y se realiza utilizando una plancha o secador de pelo para suavizar el cabello.
+                                    Este tipo de alisado es menos agresivo para el cabello, pero también tiene una duración más corta.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                                    ¿Cuanto tiempo dura un alisado permanente?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    El alisado permanente dura hasta que el cabello crece. Se realiza aplicando una solución química que rompe los enlaces de queratina del cabello y luego se lo alisa mediante un proceso de secado y planchado.
+                                    Este tipo de alisado es más agresivo y puede dañar el cabello si no se realiza correctamente.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingThree">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFour" aria-expanded="false" aria-controls="flush-collapseFour">
+                                    ¿Que es la permanente?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseFour" class="accordion-collapse collapse" aria-labelledby="flush-headingFour" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    La permanente es un tratamiento que se utiliza para crear rizos o ondas en el cabello. 
+                                    Este proceso se realiza utilizando una solución química que rompe los enlaces de queratina en el cabello y luego se lo moldea en una forma deseada. 
+                                    La permanente es un tratamiento más agresivo que el alisado temporal, pero también tiene una duración más larga.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingFive">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false" aria-controls="flush-collapseFive">
+                                    ¿Cuánto tiempo debo esperar para lavar mi cabello después de un alisado o permanente?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseFive" class="accordion-collapse collapse" aria-labelledby="flush-headingFive" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    Es recomendable esperar al menos 24 horas antes de lavar el cabello después de un alisado o permanente. 
+                                    Esto le da tiempo a tu cabello para asentarse y mantener su nueva forma.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingSix">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSix" aria-expanded="false" aria-controls="flush-collapseSix">
+                                    ¿Puedo hacerme un alisado o permanente si tengo el cabello teñido o tratado?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseSix" class="accordion-collapse collapse" aria-labelledby="flush-headingFive" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    Sí, pero es importante informar a tu estilista de cabello sobre cualquier tratamiento previo que hayas hecho. 
+                                    Algunos tratamientos pueden hacer que tu cabello sea más susceptible a dañarse durante el proceso de alisado o permanente.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingSeven">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseSeven" aria-expanded="false" aria-controls="flush-collapseSeven">
+                                    ¿Que productos se utilizan para el lavado del cabello?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseSeven" class="accordion-collapse collapse" aria-labelledby="flush-headingSeven" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    Los productos que se utilizan para el lavado del cabello son de la linea "Kerastaze" e "Inoa", por lo que nos destacamos en el lavado para nuestros clientes.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <h2 class="accordion-header" id="flush-headingEight">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseEight" aria-expanded="false" aria-controls="flush-collapseEight">
+                                    ¿Que es el botox capilar?
+                                </button>
+                            </h2>
+                            <div id="flush-collapseEight" class="accordion-collapse collapse" aria-labelledby="flush-headingEight" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body" style="color: black;">
+                                    El botox capilar es un tratamiento intensivo, no invasivo, que hidrata y nutre profundamente el pelo, recuperando su suavidad y brillo. 
+                                    Repara las puntas florecidas y las hebras quebradizas, a la vez que mejora el encrespamiento pero manteniendo el volumen del pelo.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}

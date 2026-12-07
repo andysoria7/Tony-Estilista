@@ -18,8 +18,18 @@ Aplicación web desarrollada en **Django** para la gestión y reserva de turnos 
 
 - **Backend:** Python 3.x, Django 5.x
 - **Frontend:** HTML5, CSS3, Bootstrap, JavaScript
+- **Mapas y georreferencia:** Leaflet
 - **Base de datos:** MySQL
 - **Servicios externos:** SMTP (Gmail)
+
+---
+
+## 📊 Estadísticas y reportes
+
+- **Ganancias:** Visualización de ingresos por período (mensual) y rendimiento económico.
+- **Servicios más y menos solicitados:** Ranking de servicios con mayor y menor demanda para detectar cuáles rinden más y cuáles ajustar o promocionar.
+- **Clientes frecuentes y de baja recurrencia:** Identificación de clientes con mayor cantidad de visitas y aquellos con menor frecuencia para fidelización.
+- **Georreferencia de clientes:** Mapa interactivo con **Leaflet** para visualizar la ubicación y distribución geográfica de los clientes.
 
 ---
 
